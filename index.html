@@ -385,39 +385,48 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
 
-    /* ===== ORGANIZATIONS / LOGO MARQUEE ===== */
+    /* ===== ORGANIZATIONS / HORIZONTAL LOGO SCROLLER ===== */
     #organizations { background: var(--color-surface); overflow: hidden; }
     .organizations-header { max-width: 680px; margin: 0 auto var(--space-10); text-align: center; }
     .organizations-header p { margin: 0 auto; color: var(--color-text-muted); font-size: var(--text-sm); }
-    .organizations-marquee { position: relative; width: 100%; overflow: hidden; padding-block: var(--space-4) var(--space-3); }
-    .organizations-marquee::before,
-    .organizations-marquee::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: clamp(24px, 6vw, 76px);
-      z-index: 2;
-      pointer-events: none;
+    .organizations-marquee {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-4) 2px var(--space-5);
+      cursor: grab;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-primary) var(--color-surface-offset);
     }
-    .organizations-marquee::before { left: 0; background: linear-gradient(90deg, var(--color-surface), transparent); }
-    .organizations-marquee::after { right: 0; background: linear-gradient(270deg, var(--color-surface), transparent); }
+    .organizations-marquee:active { cursor: grabbing; }
+    .organizations-marquee:focus-visible { outline-offset: 5px; }
+    .organizations-marquee::-webkit-scrollbar { height: 7px; }
+    .organizations-marquee::-webkit-scrollbar-track { background: var(--color-surface-offset); border-radius: 20px; }
+    .organizations-marquee::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 20px; }
+    .organizations-marquee::-webkit-scrollbar-thumb:hover { background: var(--color-primary-hover); }
+    .organizations-marquee::before,
+    .organizations-marquee::after { content: none; }
     .organizations-track {
       display: flex;
       width: max-content;
       direction: ltr;
-      animation: organizations-marquee 34s linear infinite;
-      will-change: transform;
+      animation: none;
+      transform: none;
+      will-change: auto;
     }
-    .organizations-marquee:hover .organizations-track,
-    .organizations-marquee:focus-within .organizations-track { animation-play-state: paused; }
     .organizations-logo-group {
       display: flex;
       flex: 0 0 auto;
       align-items: flex-start;
+      flex-wrap: nowrap;
       gap: clamp(38px, 5vw, 68px);
       padding-right: clamp(38px, 5vw, 68px);
     }
+    .organizations-logo-group--duplicate { display: none; }
     .organization-item {
       width: 170px;
       min-height: 150px;
@@ -431,6 +440,7 @@
       text-decoration: none;
       color: inherit;
       transition: transform var(--transition), opacity var(--transition);
+      scroll-snap-align: center;
     }
     .organization-item:hover { transform: translateY(-5px); }
     .organization-logo-stage {
@@ -465,10 +475,6 @@
       letter-spacing: -0.02em;
     }
     .organization-role { color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.35; }
-    @keyframes organizations-marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
     @media (max-width: 600px) {
       .organizations-logo-group { gap: 28px; padding-right: 28px; }
       .organization-item { width: 140px; flex-basis: 140px; min-height: 142px; gap: 10px; }
@@ -477,15 +483,10 @@
       .organization-logo--3s { width: 92px; height: 92px; }
       .organization-logo--mucawid { width: 88px; height: 88px; }
       .organization-logo--gdg { width: 84px; height: 84px; }
-      .organizations-track { animation-duration: 28s; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .organizations-marquee { overflow: visible; }
-      .organizations-marquee::before,
-      .organizations-marquee::after { display: none; }
-      .organizations-track { display: block; width: 100%; animation: none; transform: none; }
-      .organizations-logo-group { width: 100%; padding: 0; flex-wrap: wrap; justify-content: center; gap: 28px 44px; }
-      .organizations-logo-group--duplicate { display: none; }
+      .organizations-marquee { scroll-behavior: auto; }
+      .organization-item { transition: none; }
     }
 
   </style>
@@ -701,7 +702,7 @@
       <p class="reveal reveal-delay-2">A selection of companies and communities I've been part of.</p>
     </div>
 
-    <div class="organizations-marquee reveal reveal-delay-2" aria-label="Organization logos">
+    <div class="organizations-marquee reveal reveal-delay-2" aria-label="Organization logos. Scroll horizontally to see all organizations." role="region" tabindex="0">
       <div class="organizations-track">
         <div class="organizations-logo-group">
           <a class="organization-item" href="https://eyouthlearning.com/" target="_blank" rel="noopener noreferrer" aria-label="EYouth website">
@@ -745,25 +746,6 @@
           </a>
         </div>
 
-        <!-- Duplicate logo row for a seamless infinite loop. -->
-        <div class="organizations-logo-group organizations-logo-group--duplicate" aria-hidden="true">
-          <a class="organization-item" href="https://eyouthlearning.com/" tabindex="-1">
-            <span class="organization-logo-stage"><img class="organization-logo organization-logo--eyouth" src="https://egyptinnovate-prod-upload-bucket.obs.af-north-1.myhuaweicloud.com/34040/01KFDGNAAFA0A8SFMRVT7GHMGD.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></span>
-            <span class="organization-caption"><span class="organization-name">EYouth</span><span class="organization-role">Business Intelligence Engineer</span></span>
-          </a>
-          <a class="organization-item" href="https://www.3segypt.com/" tabindex="-1">
-            <span class="organization-logo-stage"><img class="organization-logo organization-logo--3s" src="https://admin.3segypt.com/uploads/images/Image123618145378social-pic-png.png?format=jpg&amp;h=400&amp;mode=crop&amp;quality=90&amp;w=400" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></span>
-            <span class="organization-caption"><span class="organization-name">3S Software</span><span class="organization-role">Business Analyst</span></span>
-          </a>
-          <a class="organization-item" href="https://mucawid.com/" tabindex="-1">
-            <span class="organization-logo-stage"><img class="organization-logo organization-logo--mucawid" src="https://media.licdn.com/dms/image/v2/D4D0BAQGXd7p0GaFoxg/company-logo_200_200/company-logo_200_200/0/1733669966722?e=2147483647&amp;t=1A_RR-EqH9MicdWaE4EdoPDK45lXLblSACtlICxg_Dc&amp;v=beta" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></span>
-            <span class="organization-caption"><span class="organization-name">Mucawid</span><span class="organization-role">Business Analyst</span></span>
-          </a>
-          <a class="organization-item" href="https://gdg.community.dev/" tabindex="-1">
-            <span class="organization-logo-stage"><img class="organization-logo organization-logo--gdg" src="https://res.cloudinary.com/startup-grind/image/upload/c_fill%2Cdpr_2.0%2Cf_auto%2Cg_center%2Ch_1080%2Cq_100%2Cw_1080/v1/gcs/platform-data-goog/events/gdg-logo_CmozAbD.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></span>
-            <span class="organization-caption"><span class="organization-name">Google Developer Groups</span><span class="organization-role">Co-Organizer · TechOps Lead</span></span>
-          </a>
-        </div>
       </div>
     </div>
   </div>
@@ -1405,6 +1387,26 @@
   }, { threshold: 0.5 });
   const heroStats = document.querySelector('.hero-stats');
   if (heroStats) countObserver.observe(heroStats);
+
+  // Allow a regular mouse wheel to scroll the organizations strip horizontally.
+  const organizationsScroller = document.querySelector('.organizations-marquee');
+  if (organizationsScroller) {
+    organizationsScroller.addEventListener('wheel', (event) => {
+      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        organizationsScroller.scrollLeft += event.deltaY;
+        event.preventDefault();
+      }
+    }, { passive: false });
+    organizationsScroller.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        organizationsScroller.scrollBy({ left: 180, behavior: 'smooth' });
+        event.preventDefault();
+      } else if (event.key === 'ArrowLeft') {
+        organizationsScroller.scrollBy({ left: -180, behavior: 'smooth' });
+        event.preventDefault();
+      }
+    });
+  }
 
   // Back to top
   const backTop = document.getElementById('back-top');
